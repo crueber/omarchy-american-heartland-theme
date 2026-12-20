@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>American Heartland for Omarchy — Live 4K Animated Gallery</title>
+  <meta name="description" content="Four native 4K painted scenes with silent 4K animated intros and a seamless 4K ambient loop for Omarchy." />
+  <meta property="og:title" content="American Heartland for Omarchy" />
+  <meta property="og:description" content="4 native 4K painted scenes · 3 animated intros · 1 seamless loop" />
+  <meta property="og:image" content="screenshots/social-preview.png" />
+  <style>
+    :root {
+      --bg: #141820;
+      --dark: #0f131a;
+      --surface: #1a202c;
+      --border: #2c3546;
+      --fg: #eee4cf;
+      --muted: #9ba3b0;
+      --gold: #e6b960;
+      --teal: #75bcb6;
+      --amber: #e59354;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .accent-strip {
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+    }
+
+    header {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 26px 28px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-family: Georgia, "Noto Serif", serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group h1 em {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .title-group p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: #222a39;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0f131a;
+    }
+
+    .btn-gold:hover {
+      background: #f0ca7b;
+      border-color: #f0ca7b;
+    }
+
+    main {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 6px 28px 42px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .card:hover {
+      border-color: rgba(230, 185, 96, 0.7);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0a0d12;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .badge-intro {
+      background: rgba(20, 24, 32, 0.78);
+      color: var(--gold);
+      border-color: rgba(230, 185, 96, 0.4);
+    }
+
+    .badge-loop {
+      background: rgba(20, 24, 32, 0.78);
+      color: var(--teal);
+      border-color: rgba(117, 188, 182, 0.4);
+    }
+
+    .meta {
+      padding: 14px 16px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .meta p {
+      margin: 5px 0 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .install {
+      margin-top: 26px;
+      padding: 16px 20px;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .install code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--teal);
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sw {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 10, 15, 0.96);
+      display: none;
+      flex-direction: column;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .lb-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      min-height: 0;
+    }
+
+    .lb-body video {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-strip"></div>
+  <header>
+    <div class="title-group">
+      <h1>American Heartland <em>for Omarchy</em></h1>
+      <p>4 native 4K painted scenes · 3 silent animated intros &amp; 1 mathematically seamless loop</p>
+    </div>
+    <div class="actions">
+      <button id="btnReplayAll" class="btn btn-gold" type="button">Replay All Intros</button>
+      <a class="btn" href="https://github.com/crueber/omarchy-american-heartland-theme" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="grid"></div>
+
+    <div class="install">
+      <code>omarchy theme install https://github.com/crueber/omarchy-american-heartland-theme &amp;&amp; omarchy theme set "American Heartland"</code>
+      <div class="swatches" title="colors.toml palette">
+        <span class="sw" style="background:#141820"></span>
+        <span class="sw" style="background:#2a3f36"></span>
+        <span class="sw" style="background:#e6b960"></span>
+        <span class="sw" style="background:#e59354"></span>
+        <span class="sw" style="background:#df7768"></span>
+        <span class="sw" style="background:#7fbe8c"></span>
+        <span class="sw" style="background:#75bcb6"></span>
+        <span class="sw" style="background:#84aed8"></span>
+        <span class="sw" style="background:#c994b4"></span>
+      </div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-top">
+      <div>
+        <strong id="lbTitle"></strong>
+        <span id="lbSub" style="color:var(--muted);font-size:0.82rem;margin-left:10px;"></span>
+      </div>
+      <div class="actions">
+        <button id="lbReplay" class="btn" type="button">Replay</button>
+        <button id="lbClose" class="btn" type="button">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-body">
+      <video id="lbVideo" muted playsinline autoplay controls></video>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        title: "1. Independence Chamber",
+        kind: "intro",
+        poster: "backgrounds/1-independence-chamber.webp",
+        video: "backgrounds/intros/1-independence-chamber.mp4",
+        desc: "Three tallow candles kindle one by one in the brass candelabrum, casting warm golden light across green baize, parchment scrolls, silver inkstand, and quill."
+      },
+      {
+        title: "2. Pittsburgh Steel Forge",
+        kind: "loop",
+        poster: "backgrounds/2-pittsburgh-forge.webp",
+        video: "backgrounds/loops/2-pittsburgh-forge.mp4",
+        desc: "Molten amber steel pours continuously into the suspended ladle as illuminated steam rises and sparks scatter beneath dark riveted iron trusses."
+      },
+      {
+        title: "3. Cascade Fire Lookout",
+        kind: "intro",
+        poster: "backgrounds/3-cascade-fire-lookout.webp",
+        video: "backgrounds/intros/3-cascade-fire-lookout.mp4",
+        desc: "A Pacific Northwest lookout cabin warms to inviting amber lantern glow atop a granite crag while evening mist drifts quietly across evergreen valleys."
+      },
+      {
+        title: "4. Library of Congress Rotunda",
+        kind: "intro",
+        poster: "backgrounds/4-library-of-congress-rotunda.webp",
+        video: "backgrounds/intros/4-library-of-congress-rotunda.mp4",
+        desc: "Concentric rows of emerald-glass and brass banker's lamps illuminate in gentle waves across dark mahogany desks inside the soaring Beaux-Arts reading room."
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const introVideos = [];
+
+    SCENES.forEach((s, idx) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="stage" data-idx="${idx}">
+          <video src="${s.video}" poster="${s.poster}" muted playsinline autoplay ${s.kind === "loop" ? "loop" : ""} preload="metadata"></video>
+          <span class="badge ${s.kind === "loop" ? "badge-loop" : "badge-intro"}">
+            ${s.kind === "loop" ? "4K Seamless Loop" : "4K Animated Intro"}
+          </span>
+        </div>
+        <div class="meta">
+          <div>
+            <h2>${s.title}</h2>
+            <p>${s.desc}</p>
+          </div>
+          <button class="btn" type="button" data-idx="${idx}">Expand 4K</button>
+        </div>
+      `;
+      const v = card.querySelector("video");
+      if (s.kind === "intro") introVideos.push(v);
+      grid.appendChild(card);
+    });
+
+    document.getElementById("btnReplayAll").addEventListener("click", () => {
+      introVideos.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbVideo = document.getElementById("lbVideo");
+    let currentScene = null;
+
+    function openLb(idx) {
+      currentScene = SCENES[idx];
+      document.getElementById("lbTitle").textContent = currentScene.title;
+      document.getElementById("lbSub").textContent = currentScene.kind === "loop" ? "Native 4K Seamless Loop" : "Native 4K Silent Intro";
+      lbVideo.src = currentScene.video;
+      lbVideo.poster = currentScene.poster;
+      lbVideo.loop = currentScene.kind === "loop";
+      lbVideo.currentTime = 0;
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      lbVideo.play().catch(() => {});
+    }
+
+    function closeLb() {
+      lbVideo.pause();
+      lbVideo.removeAttribute("src");
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+    }
+
+    grid.addEventListener("click", e => {
+      const el = e.target.closest("[data-idx]");
+      if (el) openLb(Number(el.dataset.idx));
+    });
+
+    document.getElementById("lbReplay").addEventListener("click", () => {
+      lbVideo.currentTime = 0;
+      lbVideo.play().catch(() => {});
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLb);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+  </script>
+</body>
+</html>
